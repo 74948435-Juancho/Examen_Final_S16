@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volcantech compras</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="stylesc2.css">
+    <style>
+        .cart-page-container {
+            max-width: 1100px;
+            margin: 3rem auto;
+            padding: 0 1rem;
+        }
+        .cart-page-container h2 {
+            margin-bottom: 1.5rem;
+        }
+        .cart-items-card {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px -2px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--color-border-soft);
+            padding: 1.75rem;
+        }
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .cart-table th, .cart-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--color-border-soft);
+        }
+        .cart-table th {
+            background-color: var(--color-light);
+            color: var(--color-primary);
+        }
+        .btn-pay {
+            background: linear-gradient(135deg, var(--color-secondary), var(--color-lava-deep));
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-pay:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(30, 58, 138, 0.3);
+        }
+        .btn-danger {
+            background-color: #ef4444;
+            color: white;
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-danger:hover { background-color: #dc2626; }
+
+        @media (max-width: 768px) {
+            .cart-table th, .cart-table td { padding: 0.5rem; font-size: 0.9rem; }
+            .payment-summary-card { position: static; margin-top: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================ 
+    <header>
+        <div class="header-container">
+            <h1 class="logo">
+                <img src="img/logo.png" alt="Volcantech logo de la empresa">
+            </h1>
+            <nav>
+                <a href="indexc2.html">Inicio</a>
+                <a href="productosDes.html">Productos Destacados</a>
+                <a href="informacion.html">Sobre Nosotros</a>
+                <a href="contactoc2.html">Contactanos</a>
+                <a href="carritoc2.html" style="color: var(--color-secondary); font-weight: bold;">Ir al carrito</a>
+            </nav>
+            <div class="cart-icon-container">
+                <span>🛒</span>
+                <span id="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+    ============================================================ -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-volcan sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="indexc2.html">
+                <img src="img/logo.png" alt="Volcantech logo de la empresa">
+                Volcantech
+            </a>
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+                    aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menuPrincipal">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="indexc2.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="productosDes.html">Productos Destacados</a></li>
+                    <li class="nav-item"><a class="nav-link" href="informacion.html">Sobre Nosotros</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contactoc2.html">Contactanos</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link cart-icon-container active" aria-current="page" href="carritoc2.html">
+                            <span id="cart-icon">🛒</span> Carrito
+                            <span id="cart-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="cart-page-container">
+            <h2>Tu Carrito de Volcantech</h2>
+
+            <div class="row g-4">
+                <div class="col-12 col-lg-8">
+                    <div class="cart-items-card">
+                        <div class="table-responsive">
+                            <table class="cart-table table table-hover align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Producto</th>
+                                        <th>Precio</th>
+                                        <th>Cantidad</th>
+                                        <th>Subtotal</th>
+                                        <th>Acción</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="cart-items-body">
+                                    </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-4">
+                    <div class="payment-summary-card">
+                        <h3>Resumen del pedido</h3>
+
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <span id="summary-subtotal">$0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Envío</span>
+                            <span>A coordinar</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total</span>
+                            <span id="cart-total-price">$0.00</span>
+                        </div>
+
+                        <h3 style="margin-top: 1.5rem;">Tipo de pago</h3>
+                        <div class="payment-methods" id="payment-methods">
+                            <label class="payment-method is-selected">
+                                <input type="radio" name="metodo-pago" value="tarjeta" checked>
+                                <span class="payment-method__icon"></span>
+                                <span class="payment-method__text">
+                                    <strong>Tarjeta de crédito / débito</strong>
+                                    <small>Visa, Mastercard, American Express</small>
+                                </span>
+                            </label>
+                            <label class="payment-method">
+                                <input type="radio" name="metodo-pago" value="yape-plin">
+                                <span class="payment-method__icon"></span>
+                                <span class="payment-method__text">
+                                    <strong>Yape / Plin</strong>
+                                    <small>Pago instantáneo desde tu celular</small>
+                                </span>
+                            </label>
+                            <label class="payment-method">
+                                <input type="radio" name="metodo-pago" value="transferencia">
+                                <span class="payment-method__icon"></span>
+                                <span class="payment-method__text">
+                                    <strong>Transferencia bancaria</strong>
+                                    <small>BCP, Interbank, BBVA</small>
+                                </span>
+                            </label>
+                            <label class="payment-method">
+                                <input type="radio" name="metodo-pago" value="contraentrega">
+                                <span class="payment-method__icon"></span>
+                                <span class="payment-method__text">
+                                    <strong>Pago contra entrega</strong>
+                                    <small>Paga en efectivo al recibir</small>
+                                </span>
+                            </label>
+                        </div>
+
+                        <button class="btn-pay" id="btn-proceed-pay">Pagar Ahora</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Volcantech. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        const cartItemsBody = document.getElementById('cart-items-body');
+        const cartTotalPrice = document.getElementById('cart-total-price');
+        const summarySubtotal = document.getElementById('summary-subtotal');
+        const cartCountElement = document.getElementById('cart-count');
+
+        // Leer carrito del localStorage
+        let carrito = JSON.parse(localStorage.getItem('cart_hipertech')) || [];
+
+        function renderizarCarrito() {
+            if (!cartItemsBody) return;
+            cartItemsBody.innerHTML = '';
+
+            if (carrito.length === 0) {
+                cartItemsBody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #94a3b8; padding: 2rem;">No hay productos en tu carrito.</td></tr>`;
+                cartTotalPrice.textContent = "$0.00";
+                summarySubtotal.textContent = "$0.00";
+                cartCountElement.textContent = "0";
+                return;
+            }
+
+            let total = 0;
+            let totalItems = 0;
+
+            carrito.forEach((item, index) => {
+                const subtotal = item.precio * item.cantidad;
+                total += subtotal;
+                totalItems += item.cantidad;
+
+                const fila = document.createElement('tr');
+                fila.innerHTML = `
+                    <td><strong>${item.nombre}</strong></td>
+                    <td>$${item.precio.toFixed(2)}</td>
+                    <td>
+                        <input type="number" min="1" value="${item.cantidad}" style="width: 55px; padding: 0.2rem; text-align: center;" onchange="cambiarCantidad(${index}, this.value)">
+                    </td>
+                    <td>$${subtotal.toFixed(2)}</td>
+                    <td>
+                        <button class="btn-danger" onclick="eliminarDelCarrito(${index})">Quitar</button>
+                    </td>
+                `;
+                cartItemsBody.appendChild(fila);
+            });
+
+            cartTotalPrice.textContent = `$${total.toFixed(2)}`;
+            summarySubtotal.textContent = `$${total.toFixed(2)}`;
+            cartCountElement.textContent = totalItems;
+        }
+
+        function cambiarCantidad(index, cantidad) {
+            const cantEntera = parseInt(cantidad);
+            if (cantEntera > 0) {
+                carrito[index].cantidad = cantEntera;
+                actualizarAlmacenamiento();
+            }
+        }
+
+        function eliminarDelCarrito(index) {
+            carrito.splice(index, 1); // Quita el producto del array
+            actualizarAlmacenamiento();
+        }
+
+        function actualizarAlmacenamiento() {
+            localStorage.setItem('cart_hipertech', JSON.stringify(carrito));
+            renderizarCarrito();
+        }
+
+        // PASO 6: resaltar visualmente la tarjeta de método de pago
+        // seleccionada (radio nativo + clase .is-selected para el estilo).
+        const metodosPago = document.querySelectorAll('.payment-method');
+        metodosPago.forEach(metodo => {
+            metodo.addEventListener('click', () => {
+                metodosPago.forEach(m => m.classList.remove('is-selected'));
+                metodo.classList.add('is-selected');
+            });
+        });
+
+        function obtenerMetodoPagoSeleccionado() {
+            const seleccionado = document.querySelector('input[name="metodo-pago"]:checked');
+            const textos = {
+                'tarjeta': 'Tarjeta de crédito / débito',
+                'yape-plin': 'Yape / Plin',
+                'transferencia': 'Transferencia bancaria',
+                'contraentrega': 'Pago contra entrega'
+            };
+            return seleccionado ? textos[seleccionado.value] : 'Tarjeta de crédito / débito';
+        }
+
+        // Evento de Pagar con mensaje final
+        document.getElementById('btn-proceed-pay').addEventListener('click', () => {
+            if (carrito.length === 0) {
+                alert('El carrito está vacío. Agrega productos tecnológicos antes de pagar.');
+                return;
+            }
+
+            const totalActual = cartTotalPrice.textContent;
+            const metodoPago = obtenerMetodoPagoSeleccionado();
+            const confirmar = confirm(`¿Confirmas que deseas pagar el total de ${totalActual} con ${metodoPago}?`);
+
+            if (confirmar) {
+                alert(`¡Compra exitosa en Volcantech! Tu pago con ${metodoPago} ha sido procesado correctamente.`);
+                carrito = []; // Vacía el carrito
+                actualizarAlmacenamiento();
+            }
+        });
+
+        // Inicializar al cargar
+        document.addEventListener('DOMContentLoaded', renderizarCarrito);
+    </script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

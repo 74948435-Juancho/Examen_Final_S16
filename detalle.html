@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volcantech | Especificaciones</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="stylesc2.css"> 
+    <style>
+        .detail-container {
+            max-width: 1100px;
+            margin: 6.5rem auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px -2px rgba(0, 0, 0, 0.1);
+    
+        }
+        .detail-image img {
+            width: 100%;
+            max-height: 420px;
+            object-fit: contain;
+            background: linear-gradient(135deg, #ffffff, #eef2f7);
+            border-radius: 10px;
+            padding: 1rem;
+        }
+        .detail-info { display: flex; flex-direction: column; justify-content: center; }
+        .detail-info h2 { font-family: var(--font-heading); font-size: 2rem; color: var(--color-primary); margin-bottom: 1rem; }
+        .detail-category { font-size: 0.75rem; text-transform: uppercase; letter-spacing: .04em; background: var(--color-accent); color: var(--color-primary); font-weight: 700; padding: 0.25rem 0.7rem; border-radius: 20px; display: inline-block; margin-bottom: 0.75rem; width: fit-content; }
+        .detail-description { line-height: 1.6; margin-bottom: 1.5rem; color: var(--color-text); }
+        .detail-price { font-size: 2rem; font-weight: bold; color: var(--color-lava-deep); margin-bottom: 1.5rem; }
+        .action-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .action-buttons .btn-add, .action-buttons .btn-view { width: auto; padding: 0.7rem 1.5rem; }
+        @media (max-width: 768px) { .detail-container { grid-template-columns: 1fr; gap: 1.5rem; } }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+    <header>
+        <div class="header-container">
+            <h1 class="logo">
+                <img src="img/logo.png" alt="Volcantech logo de la empresa">
+            </h1>
+            <nav>
+                <a href="indexc2.html">Inicio</a>
+                <a href="productosDes.html">Productos Destacados</a>
+                <a href="informacion.html">Sobre Nosotros</a>
+                <a href="contactoc2.html">Contactanos</a>
+                <a href="carritoc2.html">Ir al carrito</a>
+            </nav>
+            <div class="cart-icon-container">
+                <span>🛒</span>
+                <span id="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+    ============================================================ -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-volcan sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="indexc2.html">
+                <img src="img/logo.png" alt="Volcantech logo de la empresa">
+                Volcantech
+            </a>
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+                    aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menuPrincipal">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link active" href="indexc2.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="productosDes.html">Productos Destacados</a></li>
+                    <li class="nav-item"><a class="nav-link" href="informacion.html">Sobre Nosotros</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contactoc2.html">Contactanos</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link cart-icon-container" href="carritoc2.html">
+                            <span id="cart-icon">🛒</span> Carrito
+                            <span id="cart-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="detail-container" id="product-detail-view">
+            <p style="text-align: center; grid-column: span 2;">Cargando especificaciones del hardware...</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Volcantech. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script>
+        const detailView = document.getElementById('product-detail-view');
+        const cartCountElement = document.getElementById('cart-count');
+        let carrito = JSON.parse(localStorage.getItem('cart_hipertech')) || [];
+
+        function cargarDetalle() {
+            const idDetalle = parseInt(localStorage.getItem('producto_detalle_id'));
+            if (!idDetalle) {
+                detailView.innerHTML = "<p style='grid-column: span 2; text-align: center;'>No se seleccionó producto.</p>";
+                return;
+            }
+
+            const producto = productosTecnologicos.find(p => p.id === idDetalle);
+
+            if (producto) {
+            detailView.innerHTML = `
+                <div class="detail-image">
+                    <img src="${producto.imagenFull || producto.imagen}" alt="${producto.nombre}" loading="lazy">
+                </div>
+                <div class="detail-info">
+                    <span class="detail-category">${producto.categoria}</span>
+                    <h2>${producto.nombre}</h2>
+                    <p class="detail-description">${producto.descripcion}</p>
+                    <p class="detail-price">$${producto.precio.toFixed(2)}</p>
+                    <div class="action-buttons">
+                        <button class="btn-add" onclick="agregarAlCarrito(${producto.id})">Añadir al Carrito</button>
+                        <button class="btn-view";" onclick="window.location.href='indexc2.html'">Volver</button>
+                    </div>
+                </div>
+            `;
+            }
+            actualizarIcono();
+        }
+
+        function agregarAlCarrito(id) {
+            const prod = productosTecnologicos.find(p => p.id === id);
+            const coincidencia = carrito.find(item => item.id === id);
+
+            if (coincidencia) {
+                coincidencia.cantidad += 1;
+            } else {
+                carrito.push({ ...prod, cantidad: 1 });
+            }
+            localStorage.setItem('cart_hipertech', JSON.stringify(carrito));
+            actualizarIcono();
+            alert('¡Producto añadido! Puedes revisarlo en la sección de Carrito.');
+        }
+
+        function actualizarIcono() {
+            const totalItems = carrito.reduce((acc, item) => acc + item.cantidad, 0);
+            cartCountElement.textContent = totalItems;
+        }
+
+        document.addEventListener('DOMContentLoaded', cargarDetalle);
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

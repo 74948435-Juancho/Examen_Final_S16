@@ -1,0 +1,646 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap');
+
+/* --- VARIABLES CSS (Requisito de Calidad) --- */
+:root {
+    --color-primary: #000000;    /* Azul oscuro tecnológico */
+    --color-secondary: #1c88e0;  /* Cyan brillante de acento */
+    --color-accent: #4facfe;     /* Azul eléctrico */
+    --color-light: #c8d0d8;      /* Fondo claro */
+    --color-text: #334155;       /* Texto oscuro */
+    --color-lava-deep: #2e81b1;  /* Azul profundo, para gradientes/hover */
+    --color-card: #ffffff;       /* Fondo de tarjetas */
+    --color-border-soft: #e2e8f0;/* Bordes suaves */
+    --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --font-heading: 'Poppins', 'Segoe UI', sans-serif;
+}
+
+/* --- ESTILOS GENERALES --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--color-light);
+    color: var(--color-text);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* PASO 5: todos los títulos (h1-h4) usan la tipografía de marca por
+   defecto; las reglas más específicas de cada sección pueden reafirmar
+   color/tamaño puntual sin necesidad de repetir la fuente. */
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+}
+
+/* --- HEADER Y NAVEGACIÓN (VERSIÓN S13 - ARTESANAL) ---
+   PASO 3 / TODO 2: se comenta el bloque completo del header hecho a mano
+   (56 líneas) porque se reemplaza por el componente navbar de Bootstrap
+   más abajo. No se borra: sirve de evidencia para el veredicto del Paso 6.
+
+header {
+    background-color: var(--color-primary);
+    color: white;
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-right: 1.5rem;
+    font-weight: 600;
+    font-size: 1.05rem;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--color-secondary);
+}
+
+.cart-icon-container {
+    position: relative;
+    cursor: pointer;
+}
+
+#cart-count {
+    background-color: red;
+    color: white;
+    border-radius: 50%;
+    padding: 0.2rem 0.5rem;
+    font-size: 0.8rem;
+    position: absolute;
+    top: -10px;
+    right: -10px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    height: 70px;
+    width: auto;
+    display: block;
+}
+--- FIN DEL BLOQUE COMENTADO (56 líneas) --- */
+
+/* --- HEADER Y NAVEGACIÓN (VERSIÓN S14 - BOOTSTRAP) ---
+   La navbar en sí ya viene estilada por Bootstrap (navbar, navbar-dark, bg-dark).
+   Solo agregamos lo que Bootstrap NO trae: el logo dentro de la marca y el
+   badge del carrito. Estas reglas cargan DESPUÉS de bootstrap.min.css en el
+   <link>, así que ganan la cascada sin necesidad de !important. */
+/* PASO 5: la navbar deja de usar el gris genérico de "bg-dark" y pasa a
+   usar la obsidiana de la marca + un filo inferior de lava, para que se
+   note que es Volcantech y no una plantilla de Bootstrap sin tocar. */
+.navbar.navbar-volcan {
+    background-color: var(--color-primary) !important;
+}
+
+.navbar-brand {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.navbar .nav-link.active {
+    color: var(--color-accent) !important;
+    font-weight: 700;
+}
+
+.navbar .nav-link {
+    border-radius: 50px;
+    padding: 0.5rem 1rem;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+
+.navbar .nav-link:hover {
+    background-color: #ffffff;
+    color: var(--color-primary) !important;
+}
+
+
+.navbar-brand img {
+    height: 48px;
+    width: auto;
+    display: inline-block;
+    margin-right: 0.5rem;
+}
+
+.cart-icon-container {
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+#cart-count {
+    background-color: red;
+    color: white;
+    border-radius: 50%;
+    padding: 0.15rem 0.5rem;
+    font-size: 0.75rem;
+    position: absolute;
+    top: -8px;
+    right: -10px;
+}
+
+/* --- ANIMACIÓN @KEYFRAMES Y HERO BANNER (Punto a) --- */
+@keyframes pulseGlow {
+    0% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(1.02); opacity: 1; text-shadow: 0 0 15px var(--color-secondary); }
+    100% { transform: scale(1); opacity: 0.9; }
+}
+
+.hero-banner {
+    background:url("https://media.traveler.es/photos/61376dda8f298b3a7a5bce0b/master/w_1600%2Cc_limit/143245.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: rgb(255, 255, 255);
+    text-align: center;
+    padding: 8.5rem 1rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-content h2 {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    animation: pulseGlow 4s infinite ease-in-out;
+}
+
+/* --- FILTROS Y CONTENEDORES --- */
+.filters-section {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.search-box {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.search-box input, .search-box select {
+    padding: 0.7rem;
+    border: 1px solid var(--color-border-soft);
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.search-box input:focus, .search-box select:focus {
+    outline: none;
+    border-color: var(--color-secondary);
+    box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.2);
+}
+
+.filters-section h3, .catalog-section h3, .catalog-section h2 {
+    font-family: var(--font-heading);
+    color: var(--color-primary);
+}
+
+.search-box input { flex: 2; }
+.search-box select { flex: 1; }
+
+/* --- GRID DE PRODUCTOS RESPONSIVO (Flexbox / Grid) --- */
+.catalog-section {
+    max-width: 1200px;
+    margin: 0 auto 3rem auto;
+    padding: 0 1rem;
+}
+
+/* PASO 4: .products-grid (CSS Grid artesanal, ~5 líneas) queda comentada.
+   #products-grid ahora es una "row g-4" de Bootstrap (ver indexc2.html /
+   productosDes.html y main.js). Se deja como evidencia de la versión S13.
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 1.5rem;
+}
+*/
+
+/* PASO 5: la tarjeta ya no tiene padding parejo alrededor de la imagen.
+   Ahora la imagen vive en un contenedor propio (.product-card__media) con
+   relación de aspecto fija (4/3), así todas las fotos —aunque sean de
+   tamaños distintos (300x300, 1600x1062, 2400x1181, etc.)— se ven
+   recortadas de forma pareja y prolija en el catálogo. El texto y los
+   botones bajan a un bloque con su propio padding (.product-card__body). */
+.product-card {
+    background: var(--color-card);
+    border-radius: 12px;
+    box-shadow: 0 4px 10px -2px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid var(--color-border-soft);
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 24px -6px rgba(0, 0, 0, 0.18);
+}
+
+.product-card__media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffffff, #eef2f7);
+}
+
+.product-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover .product-card__media img {
+    transform: scale(1.08);
+}
+
+.product-card__badge {
+    position: absolute;
+    top: 0.7rem;
+    left: 0.7rem;
+    background-color: var(--color-accent);
+    color: var(--color-primary);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.3rem 0.7rem;
+    border-radius: 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.product-card__body {
+    padding: 1.25rem 1.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+/* Compatibilidad: por si queda algún <img> suelto directo dentro de
+   .product-card sin pasar por .product-card__media */
+.product-card > img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.product-card h4 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.15rem;
+    font-family: var(--font-heading);
+    color: var(--color-primary);
+}
+
+.product-card .price {
+    color: var(--color-lava-deep);
+    font-weight: bold;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+}
+
+.btn-add, .btn-view {
+    background-color: var(--color-primary);
+    color: white;
+    border: none;
+    padding: 0.65rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s, transform 0.15s;
+    margin-top: 0.5rem;
+    width: 100%;
+}
+
+.btn-add { background-color: var(--color-secondary); }
+.btn-add:hover { background-color: var(--color-lava-deep); }
+.btn-view { background-color: transparent; color: var(--color-primary); border: 2px solid var(--color-primary); }
+.btn-view:hover { background-color: var(--color-primary); color: white; }
+.btn-add:active, .btn-view:active { transform: scale(0.98); }
+
+.about-section {
+    max-width: 900px;
+    margin: 3rem auto;
+    padding: 0 1.5rem;
+}
+
+.about-title {
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--color-primary);
+}
+
+
+.mission-vision-row {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+}
+
+.mv-img {
+    width: 40%;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+
+
+/* CHOQUE #1 (ver choques.md): Bootstrap Reboot define un tamaño base para
+   <h2> (2rem) que achicaba el título "¿Quiénes Somos?" respecto a la
+   versión S13. Decisión: SOBRESCRIBIR para conservar el diseño original. */
+.about-title h2 {
+    font-size: 2.5rem;
+    font-family: var(--font-heading);
+}
+
+.grid-blocks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2.5rem;
+    margin-top: 2rem;
+}
+
+.block-card {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    border-top: 4px solid var(--color-accent);
+}
+
+.block-card h3 {
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    font-family: var(--font-heading);
+}
+
+.block-card p {
+    line-height: 1.6;
+    color: var(--color-text);
+}
+
+/* --- MÉTODO DE PAGO (carritoc2.html) ---
+   PASO 6 (rediseño): tarjetas seleccionables de método de pago, junto al
+   resumen de compra. Mismo lenguaje visual que .product-card (bordes
+   redondeados, sombra suave, acento en color lava al seleccionar). */
+.payment-summary-card {
+    background: var(--color-card);
+    border-radius: 12px;
+    box-shadow: 0 4px 10px -2px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--color-border-soft);
+    border-top: 4px solid var(--color-secondary);
+    padding: 1.75rem;
+    position: sticky;
+    top: 90px;
+}
+
+.payment-summary-card h3 {
+    font-family: var(--font-heading);
+    color: var(--color-primary);
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.payment-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 1rem 0 1.5rem;
+}
+
+.payment-method {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border: 2px solid var(--color-border-soft);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s;
+    background: var(--color-light);
+}
+
+.payment-method:hover {
+    border-color: var(--color-secondary);
+}
+
+.payment-method.is-selected {
+    border-color: var(--color-secondary);
+    background: #eaf9ff;
+    box-shadow: 0 0 0 3px rgba(0, 242, 254, 0.18);
+}
+
+.payment-method input[type="radio"] {
+    accent-color: var(--color-secondary);
+    width: 1.1rem;
+    height: 1.1rem;
+    flex-shrink: 0;
+}
+
+.payment-method__icon {
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+.payment-method__text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+}
+
+.payment-method__text strong {
+    color: var(--color-primary);
+    font-size: 0.95rem;
+}
+
+.payment-method__text small {
+    color: #7a6a5c;
+    font-size: 0.78rem;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-text);
+}
+
+.summary-row.total {
+    border-top: 1px solid var(--color-border-soft);
+    padding-top: 0.75rem;
+    margin-top: 0.75rem;
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: var(--color-primary);
+}
+
+.summary-row.total span:last-child {
+    color: var(--color-lava-deep);
+    font-size: 1.35rem;
+}
+
+/* --- FOOTER --- */
+footer {
+    background-color: var(--color-primary);
+    color: white;
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: auto;
+
+}
+
+/* --- CARRUSEL DE PRODUCTOS DESTACADOS --- */
+.carousel-section {
+    max-width: 1200px;
+    margin: 3rem auto 1rem auto;
+    padding: 0 1rem;
+}
+
+.carousel-section h3 {
+    font-family: var(--font-heading);
+    color: var(--color-primary);
+    margin-bottom: 1.5rem;
+}
+
+.product-carousel {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    padding-bottom: 1rem;
+    /* Efecto magnético al hacer scroll */
+    scroll-snap-type: x mandatory; 
+    /* Estilos de la barra de scroll */
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-secondary) var(--color-border-soft);
+}
+
+/* Personalizar la barra en navegadores Chrome/Edge/Safari */
+.product-carousel::-webkit-scrollbar {
+    height: 10px;
+}
+.product-carousel::-webkit-scrollbar-track {
+    background: var(--color-border-soft);
+    border-radius: 10px;
+}
+.product-carousel::-webkit-scrollbar-thumb {
+    background-color: var(--color-secondary);
+    border-radius: 10px;
+}
+
+/* =========================================================
+   ESTILOS DEL NUEVO HERO CARRUSEL (Estilo Retail/Falabella)
+   ========================================================= */
+
+/* Ajuste del contenedor de la imagen para el carrusel */
+.carousel-item .hero-banner {
+    min-height: 450px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.6s ease-in-out;
+}
+
+/* 1. Contenedor tipo "píldora" para los indicadores */
+.carousel-indicators.custom-indicators {
+    background-color: rgba(30, 30, 30, 0.6); /* Fondo oscuro semitransparente */
+    backdrop-filter: blur(8px); /* Efecto vidrio (Glassmorphism) */
+    border-radius: 20px;
+    padding: 6px 10px;
+    margin-bottom: 1.5rem;
+    width: max-content; /* Para que la píldora abrace a los puntos */
+    margin-left: auto;
+    margin-right: auto;
+    bottom: 5px;
+    gap: 6px;
+    align-items: center;
+}
+
+/* 2. Forma de los puntitos inactivos */
+.carousel-indicators.custom-indicators button {
+    width: 8px !important;
+    height: 8px !important;
+    border-radius: 50% !important; /* Círculos perfectos */
+    background-color: rgba(255, 255, 255, 0.5) !important;
+    border: none !important;
+    margin: 0 4px !important;
+    transition: all 0.4s ease !important; /* Transición suave */
+}
+
+/* 3. Forma del puntito activo (alargado como en la imagen) */
+.carousel-indicators.custom-indicators button.active {
+    width: 26px !important; /* Más ancho */
+    background-color: #ffffff !important; /* Blanco puro */
+    border-radius: 10px !important;
+}
+
+/* 4. Flechas laterales circulares */
+.custom-control {
+    width: 8%; /* Menos ancho de captura para no tapar el contenido central */
+    opacity: 0.8;
+}
+
+.custom-control .carousel-control-prev-icon,
+.custom-control .carousel-control-next-icon {
+    background-color: rgba(30, 30, 30, 0.5); /* Círculo oscuro */
+    border-radius: 50%;
+    padding: 1.2rem; /* Tamaño del círculo exterior */
+    background-size: 1rem; /* Tamaño de la flecha interior */
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.custom-control:hover .carousel-control-prev-icon,
+.custom-control:hover .carousel-control-next-icon {
+    background-color: rgba(0, 0, 0, 0.9);
+    transform: scale(1.1);
+}
+/* --- MEDIA QUERIES (Responsivo exigido) --- */
+@media (max-width: 768px) {
+    .search-box { flex-direction: column; }
+    .hero-content h2 { font-size: 2rem; }
+}
+
+/* CHOQUE #4 (ver choques.md): la regla .header-container de este media
+   query quedó "huérfana" al migrar a la navbar de Bootstrap (que ya
+   colapsa sola en <992px). Se elimina; .hero-banner se mantiene. */
+@media (max-width: 480px) {
+    .hero-banner { padding: 3rem 1rem; }
+}
